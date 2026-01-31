@@ -1,20 +1,21 @@
 import { useState } from 'react'
-
 import './App.css';
+import ShowName from './ShowName';
+
 function App() {
 const[myObj,setObj]=useState({firstname:"",lastname:"",country:""});
 const[data,setData]=useState([])
 function objHendle(event){
 setObj({...myObj,[event.target.name]:event.target.value,});
 }
-constaddData=(event)=>{
+const addData=(event)=>{
   event.preventDefault();
  setData([...data,{...myObj}])
 }
  return (
   <div className="container">
   <h3>Form Input Data</h3>
-    <form action="/action_page.php">
+    <form>
       <label htmlFor="fname">First Name</label>
       <input type="text" id="fname" name="firstname" placeholder="Your name.." onChange={objHendle} />
       <label htmlFor="lname">Last Name</label>
@@ -30,9 +31,13 @@ constaddData=(event)=>{
     First Name:{myObj.firstname}<br/>
     Last Name:{myObj.lastname}<br/>
     Country:{myObj.country}<br/>
-    <ul>ตัวแปร Array จาก useState : 
-{data.map((item, i) => (<li>{item.firstname}{"   "} {item.lastname}{"  "}{item.country}</li>))}
-    </ul>
+
+  <ShowName data={data} />
+
+
+
+
+
   </div>
   );
 }
